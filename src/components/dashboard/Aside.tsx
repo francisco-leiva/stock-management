@@ -1,30 +1,32 @@
-import { useState } from 'react';
 import { supabase } from '@/utils/supabase';
 import { Link, useNavigate } from '@tanstack/react-router';
 
 export default function Aside() {
   const navigate = useNavigate();
-  const [sidebar, setSidebar] = useState(true);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
     navigate({ to: '/' });
   };
 
-  const handleToggleSidebar = () => {
-    setSidebar(() => !sidebar);
-  };
-
   return (
-    <aside id='dashboardAside' className={sidebar ? '' : 'closeAside'}>
+    <aside id='dashboardAside'>
       <div id='asideHeader'>
-        <img
-          src='./images/aside/sidebar.svg'
-          alt='Close sidebar'
-          width={28}
-          height={28}
-          onClick={handleToggleSidebar}
+        <input
+          type='checkbox'
+          name='asideCheckbox'
+          id='asideCheckbox'
+          aria-label='asideCheckbox'
         />
+
+        <label htmlFor='asideCheckbox'>
+          <img
+            src='./images/aside/sidebar.svg'
+            alt='Close sidebar'
+            width={28}
+            height={28}
+          />
+        </label>
       </div>
 
       <nav>

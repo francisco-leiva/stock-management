@@ -96,15 +96,35 @@ a {
     transition: width 0.3s ease-in-out;
   }
 
-  #dashboardAside.closeAside {
+  #dashboardAside:has(#asideCheckbox:checked) {
     width: 3.75rem;
 
+    & nav ul li a {
+      gap: 0;
+    }
+
     & nav ul li a span {
-      display: none;
+      opacity: 0;
+      max-width: 0;
+      overflow: hidden;
+      transition:
+        opacity 0.1s ease-in-out,
+        max-width 0.1s ease-in-out;
+      white-space: nowrap;
+    }
+
+    & #asideCloseSession {
+      gap: 0;
     }
 
     & #asideCloseSession span {
-      display: none;
+      opacity: 0;
+      max-width: 0;
+      overflow: hidden;
+      transition:
+        opacity 0.1s ease-in-out,
+        max-width 0.1s ease-in-out;
+      white-space: nowrap;
     }
   }
 
@@ -112,6 +132,14 @@ a {
     margin: 1rem;
     display: flex;
     justify-content: end;
+  }
+
+  #asideCheckbox {
+    display: none;
+  }
+
+  #asideHeader label {
+    cursor: pointer;
   }
 
   #dashboardAside nav {
@@ -133,6 +161,15 @@ a {
     gap: 0.4rem;
   }
 
+  #dashboardAside nav ul li span {
+    opacity: 1;
+    max-width: 10rem;
+    transition:
+      opacity 0.5s ease-in-out,
+      max-width 0.5s ease-in-out;
+    white-space: nowrap;
+  }
+
   #asideCloseSession {
     width: max-content;
     display: flex;
@@ -141,6 +178,15 @@ a {
     margin: 1rem;
     background-color: #ffffff;
     font-size: 1rem;
+  }
+
+  #asideCloseSession span {
+    opacity: 1;
+    max-width: 10rem;
+    transition:
+      opacity 0.5s ease-in-out,
+      max-width 0.5s ease-in-out;
+    white-space: nowrap;
   }
 
   #indexContainer {
