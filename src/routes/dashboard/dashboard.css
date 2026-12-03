@@ -64,7 +64,7 @@ a {
   display: none;
 }
 
-#dashboardMain {
+.dashboardMain {
   margin: 0 1rem 0.5rem;
 }
 
@@ -148,10 +148,9 @@ a {
 
   #dashboardAside nav ul {
     list-style: none;
-  }
-
-  #dashboardAside nav ul li {
-    margin-block: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
   #dashboardAside nav ul li a {
