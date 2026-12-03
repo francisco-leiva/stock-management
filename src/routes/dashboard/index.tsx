@@ -27,7 +27,7 @@ function RouteComponent() {
   }, []);
 
   return (
-    <div id='dashboardMain'>
+    <div className='dashboardMain'>
       <div id='indexContainer'>
         <img
           src='./images/byn-logo.svg'

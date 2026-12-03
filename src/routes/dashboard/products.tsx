@@ -5,5 +5,9 @@ export const Route = createFileRoute('/dashboard/products')({
 });
 
 function RouteComponent() {
-  return <div className='dashboardMain'>Hello "/dashboard/products"!</div>;
+  return (
+    <div className='dashboardMain'>
+      <div id='productsContainer'>Hello "/dashboard/products"!</div>
+    </div>
+  );
 }
