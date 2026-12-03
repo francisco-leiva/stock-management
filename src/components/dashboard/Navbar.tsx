@@ -26,7 +26,7 @@ export default function Navbar() {
     <>
       <header id='dashboardHeader'>
         <div id='navbarMenu'>
-          <input
+          {/* <input
             id='menuCheckbox'
             name='menuCheckbox'
             aria-label='menuCheckbox'
@@ -37,10 +37,14 @@ export default function Navbar() {
 
           <label htmlFor='menuCheckbox'>
             <img src='./images/menu.svg' alt='Menu' width={40} height={40} />
-          </label>
+          </label> */}
+
+          <button popoverTarget='navbar'>
+            <img src='./images/menu.svg' alt='Menu' width={40} height={40} />
+          </button>
         </div>
 
-        <div id='navbar'>
+        <div id='navbar' popover='auto'>
           <nav aria-label='Main Navbar'>
             <ul>
               {Object.entries(pages).map(([key, value]) => (

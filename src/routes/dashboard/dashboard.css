@@ -13,6 +13,7 @@ a {
   padding: 1rem;
   font-size: 1rem;
   border-bottom: 1px solid #d0d4e6;
+  anchor-name: --nav-button;
 }
 
 #navbarMenu {
@@ -27,15 +28,28 @@ a {
   display: inline-block;
 }
 
-#navbarMenu:has(input:checked) ~ #navbar {
+/* #navbarMenu:has(input:checked) ~ #navbar {
   max-height: 12rem;
-  transition: max-height 0.3s ease-in-out;
-}
+} */
 
-#navbar {
+/* #navbar {
   max-height: 0;
   overflow: hidden;
-  transition: none;
+  transition: max-height 0.3s ease-in-out;
+} */
+
+/* #navbarMenu button {
+  anchor-name: --nav-button;
+} */
+
+#navbar:popover-open {
+  margin: 0;
+  border: 0;
+  padding: 0;
+
+  position-anchor: --nav-button;
+  top: anchor(--nav-button bottom);
+  left: anchor(--nav-button left);
 }
 
 #dashboardHeader nav ul {
