@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
-import { Route as DashboardProductsRouteImport } from './routes/dashboard/products'
 import { Route as DashboardSalesRouteImport } from './routes/dashboard/sales'
 import { Route as DashboardSendtobranchRouteImport } from './routes/dashboard/sendtobranch'
+import { Route as DashboardProductsIndexRouteImport } from './routes/dashboard/products/index'
+import { Route as DashboardProductsProdIdRouteImport } from './routes/dashboard/products/$prodId'
+import { Route as DashboardProductsNewproductRouteImport } from './routes/dashboard/products/newproduct'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -31,11 +33,6 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
-const DashboardProductsRoute = DashboardProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
-  getParentRoute: () => DashboardRouteRoute,
-} as any)
 const DashboardSalesRoute = DashboardSalesRouteImport.update({
   id: '/sales',
   path: '/sales',
@@ -46,55 +43,83 @@ const DashboardSendtobranchRoute = DashboardSendtobranchRouteImport.update({
   path: '/sendtobranch',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
+const DashboardProductsIndexRoute = DashboardProductsIndexRouteImport.update({
+  id: '/products/',
+  path: '/products/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardProductsProdIdRoute = DashboardProductsProdIdRouteImport.update({
+  id: '/products/$prodId',
+  path: '/products/$prodId',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardProductsNewproductRoute =
+  DashboardProductsNewproductRouteImport.update({
+    id: '/products/newproduct',
+    path: '/products/newproduct',
+    getParentRoute: () => DashboardRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRouteRouteWithChildren
-  '/dashboard/products': typeof DashboardProductsRoute
   '/dashboard/sales': typeof DashboardSalesRoute
   '/dashboard/sendtobranch': typeof DashboardSendtobranchRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/products/$prodId': typeof DashboardProductsProdIdRoute
+  '/dashboard/products/newproduct': typeof DashboardProductsNewproductRoute
+  '/dashboard/products/': typeof DashboardProductsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/dashboard/products': typeof DashboardProductsRoute
   '/dashboard/sales': typeof DashboardSalesRoute
   '/dashboard/sendtobranch': typeof DashboardSendtobranchRoute
   '/dashboard': typeof DashboardIndexRoute
+  '/dashboard/products/$prodId': typeof DashboardProductsProdIdRoute
+  '/dashboard/products/newproduct': typeof DashboardProductsNewproductRoute
+  '/dashboard/products': typeof DashboardProductsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRouteRouteWithChildren
-  '/dashboard/products': typeof DashboardProductsRoute
   '/dashboard/sales': typeof DashboardSalesRoute
   '/dashboard/sendtobranch': typeof DashboardSendtobranchRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/products/$prodId': typeof DashboardProductsProdIdRoute
+  '/dashboard/products/newproduct': typeof DashboardProductsNewproductRoute
+  '/dashboard/products/': typeof DashboardProductsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/dashboard'
-    | '/dashboard/products'
     | '/dashboard/sales'
     | '/dashboard/sendtobranch'
     | '/dashboard/'
+    | '/dashboard/products/$prodId'
+    | '/dashboard/products/newproduct'
+    | '/dashboard/products/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/dashboard/products'
     | '/dashboard/sales'
     | '/dashboard/sendtobranch'
     | '/dashboard'
+    | '/dashboard/products/$prodId'
+    | '/dashboard/products/newproduct'
+    | '/dashboard/products'
   id:
     | '__root__'
     | '/'
     | '/dashboard'
-    | '/dashboard/products'
     | '/dashboard/sales'
     | '/dashboard/sendtobranch'
     | '/dashboard/'
+    | '/dashboard/products/$prodId'
+    | '/dashboard/products/newproduct'
+    | '/dashboard/products/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -125,13 +150,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
-    '/dashboard/products': {
-      id: '/dashboard/products'
-      path: '/products'
-      fullPath: '/dashboard/products'
-      preLoaderRoute: typeof DashboardProductsRouteImport
-      parentRoute: typeof DashboardRouteRoute
-    }
     '/dashboard/sales': {
       id: '/dashboard/sales'
       path: '/sales'
@@ -146,21 +164,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardSendtobranchRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
+    '/dashboard/products/': {
+      id: '/dashboard/products/'
+      path: '/products'
+      fullPath: '/dashboard/products/'
+      preLoaderRoute: typeof DashboardProductsIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/products/$prodId': {
+      id: '/dashboard/products/$prodId'
+      path: '/products/$prodId'
+      fullPath: '/dashboard/products/$prodId'
+      preLoaderRoute: typeof DashboardProductsProdIdRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/products/newproduct': {
+      id: '/dashboard/products/newproduct'
+      path: '/products/newproduct'
+      fullPath: '/dashboard/products/newproduct'
+      preLoaderRoute: typeof DashboardProductsNewproductRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
   }
 }
 
 interface DashboardRouteRouteChildren {
-  DashboardProductsRoute: typeof DashboardProductsRoute
   DashboardSalesRoute: typeof DashboardSalesRoute
   DashboardSendtobranchRoute: typeof DashboardSendtobranchRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardProductsProdIdRoute: typeof DashboardProductsProdIdRoute
+  DashboardProductsNewproductRoute: typeof DashboardProductsNewproductRoute
+  DashboardProductsIndexRoute: typeof DashboardProductsIndexRoute
 }
 
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
-  DashboardProductsRoute: DashboardProductsRoute,
   DashboardSalesRoute: DashboardSalesRoute,
   DashboardSendtobranchRoute: DashboardSendtobranchRoute,
   DashboardIndexRoute: DashboardIndexRoute,
+  DashboardProductsProdIdRoute: DashboardProductsProdIdRoute,
+  DashboardProductsNewproductRoute: DashboardProductsNewproductRoute,
+  DashboardProductsIndexRoute: DashboardProductsIndexRoute,
 }
 
 const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
