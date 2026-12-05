@@ -5,23 +5,23 @@ import { getUser } from '@/utils/getUser';
 export const Route = createFileRoute('/dashboard/')({
   component: RouteComponent,
   loader: async () => {
-    const { data, error } = await getUser();
+    const { userData, userError } = await getUser();
 
-    return { data, error };
+    return { userData, userError };
   },
 });
 
 function RouteComponent() {
-  const { data, error } = Route.useLoaderData();
+  const { userData, userError } = Route.useLoaderData();
   const [name, setName] = useState('@usuario');
 
   useEffect(() => {
-    if (error) {
-      console.error(error);
+    if (userError) {
+      console.error(userError);
     }
 
-    if (data) {
-      const userName = data[0].name;
+    if (userData) {
+      const userName = userData[0].name;
       setName(userName);
     }
   }, []);

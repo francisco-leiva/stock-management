@@ -8,12 +8,12 @@ export async function getUser() {
   } = await supabase.auth.getUser();
 
   const {
-    data,
-    error,
+    data: userData,
+    error: userError,
   }: { data: Users[] | null; error: PostgrestError | null } = await supabase
     .from('profiles')
     .select()
     .eq('id_user', user?.id);
 
-  return { data, error };
+  return { userData, userError };
 }
