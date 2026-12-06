@@ -45,7 +45,7 @@ export type Payment_methods = {
 };
 
 export type Products = {
-  cost: number;
+  cost?: number;
   created_at: string;
   description: string | null;
   id: string;
@@ -98,12 +98,24 @@ export type Stock_transfers = {
   to_branch_id: string;
 };
 
+export type Products_admin = {
+  cost?: number;
+  created_at: string;
+  description: string | null;
+  id: string;
+  brand: string;
+  category: string;
+  modified_at: string | null;
+  price: number;
+  sku: string;
+};
+
 export type Products_public = {
   created_at: string;
   description: string | null;
   id: string;
-  id_brand: string;
-  id_category: string;
+  brand: string;
+  category: string;
   modified_at: string | null;
   price: number;
   sku: string;
