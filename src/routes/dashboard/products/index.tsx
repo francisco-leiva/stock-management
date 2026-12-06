@@ -35,7 +35,6 @@ export const Route = createFileRoute('/dashboard/products/')({
 function RouteComponent() {
   const { productsData, productsError, userError, productsTable } =
     Route.useLoaderData();
-  console.log({ productsData, productsError, userError });
 
   if (!productsData) {
     console.error(productsError || userError);
@@ -44,53 +43,63 @@ function RouteComponent() {
   return (
     <div className='dashboardMain'>
       <div id='productsContainer'>
-        <table>
-          <thead>
-            <tr>
-              <th>Codigo</th>
-              <th>Descripcion</th>
-              <th>Categoria</th>
-              <th>Marca</th>
-              {productsTable == 'products_admin' ? <th>Costo</th> : ''}
-              <th>Precio</th>
-              <th>Creado</th>
-              <th>Modificado</th>
-            </tr>
-          </thead>
+        <div id='productsHeader'>
+          <form action='/dashboard/products/search' role='search'>
+            <input type='search' placeholder='Buscar producto' />
+          </form>
 
-          <tbody>
-            {productsData?.map((prod) => {
-              const formattedCreatedAt = new Date(
-                prod.created_at,
-              ).toLocaleDateString('es-Es', {
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: false,
-              });
+          <button>+ Nuevo producto</button>
+        </div>
 
-              const formattedModifiedAt = prod.modified_at
-                ? new Date(prod.modified_at).toLocaleDateString('es-ES', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    hour12: false,
-                  })
-                : '';
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>Codigo</th>
+                <th>Descripcion</th>
+                <th>Categoria</th>
+                <th>Marca</th>
+                {productsTable == 'products_admin' ? <th>Costo</th> : ''}
+                <th>Precio</th>
+                <th>Creado</th>
+                <th>Modificado</th>
+              </tr>
+            </thead>
 
-              return (
-                <tr key={prod.id}>
-                  <td>{prod.sku}</td>
-                  <td>{prod.description}</td>
-                  <td>{prod.category}</td>
-                  <td>{prod.brand}</td>
-                  {prod.cost ? <td>{prod.cost}</td> : ''}
-                  <td>{prod.price}</td>
-                  <td>{formattedCreatedAt}</td>
-                  <td>{formattedModifiedAt}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+            <tbody>
+              {productsData?.map((prod) => {
+                const formattedCreatedAt = new Date(
+                  prod.created_at,
+                ).toLocaleDateString('es-Es', {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  hour12: false,
+                });
+
+                const formattedModifiedAt = prod.modified_at
+                  ? new Date(prod.modified_at).toLocaleDateString('es-ES', {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: false,
+                    })
+                  : '';
+
+                return (
+                  <tr key={prod.id}>
+                    <td>{prod.sku}</td>
+                    <td>{prod.description}</td>
+                    <td>{prod.category}</td>
+                    <td>{prod.brand}</td>
+                    {prod.cost ? <td>{prod.cost}</td> : ''}
+                    <td>{prod.price}</td>
+                    <td>{formattedCreatedAt}</td>
+                    <td>{formattedModifiedAt}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
