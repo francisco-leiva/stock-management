@@ -1,4 +1,5 @@
-import { createFileRoute } from '@tanstack/react-router';
+import './products.css';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { getUser } from '@/utils/getUser';
 import { getProducts } from '@/utils/getProducts';
 import type { ProductsTable } from '@/utils/getProducts';
@@ -33,6 +34,8 @@ export const Route = createFileRoute('/dashboard/products/')({
 });
 
 function RouteComponent() {
+  const navigate = useNavigate();
+
   const { productsData, productsError, userError, productsTable } =
     Route.useLoaderData();
 
@@ -40,19 +43,28 @@ function RouteComponent() {
     console.error(productsError || userError);
   }
 
+  const handleNewProd = () => {
+    navigate({ to: '/dashboard/products/newproduct' });
+  };
+
   return (
     <div className='dashboardMain'>
       <div id='productsContainer'>
         <div id='productsHeader'>
           <form action='/dashboard/products/search' role='search'>
-            <input type='search' placeholder='Buscar producto' />
+            <input
+              type='search'
+              id='searchProd'
+              name='searchProd'
+              placeholder='Buscar producto'
+            />
           </form>
 
-          <button>+ Nuevo producto</button>
+          <button onClick={handleNewProd}>+ Nuevo producto</button>
         </div>
 
-        <div>
-          <table>
+        <div id='prodTableContainer'>
+          <table id='prodTable'>
             <thead>
               <tr>
                 <th>Codigo</th>
@@ -70,18 +82,10 @@ function RouteComponent() {
               {productsData?.map((prod) => {
                 const formattedCreatedAt = new Date(
                   prod.created_at,
-                ).toLocaleDateString('es-Es', {
-                  hour: '2-digit',
-                  minute: '2-digit',
-                  hour12: false,
-                });
+                ).toLocaleDateString('es-Es');
 
                 const formattedModifiedAt = prod.modified_at
-                  ? new Date(prod.modified_at).toLocaleDateString('es-ES', {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                      hour12: false,
-                    })
+                  ? new Date(prod.modified_at).toLocaleDateString('es-ES')
                   : '';
 
                 return (
