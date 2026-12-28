@@ -1,11 +1,13 @@
 import { supabase } from '@/utils/supabase';
 import { Link, useNavigate } from '@tanstack/react-router';
+import { resetStore } from '@/store/productsStore';
 
 export default function Aside() {
   const navigate = useNavigate();
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
+    resetStore();
     navigate({ to: '/' });
   };
 

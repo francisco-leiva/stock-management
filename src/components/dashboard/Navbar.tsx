@@ -1,6 +1,7 @@
 import { supabase } from '@/utils/supabase';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
+import { resetStore } from '@/store/productsStore';
 
 const pages = {
   inicio: '/dashboard',
@@ -15,6 +16,7 @@ export default function Navbar() {
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
+    resetStore();
     navigate({ to: '/' });
   };
 
