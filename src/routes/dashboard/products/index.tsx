@@ -1,25 +1,19 @@
 import './products.css';
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { getUser } from '@/utils/getUser';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { getProducts } from '@/utils/getProducts';
 import type { ProductsTable } from '@/utils/getProducts';
-
-const adminUserIds = [
-  '431151c0-0244-40cb-836b-dae344cc4c36',
-  '798dcce7-a9be-41f5-88a9-3872a88d6dc1',
-];
+import { useProductsStore, setProdList } from '@/store/productsStore';
 
 export const Route = createFileRoute('/dashboard/products/')({
   component: RouteComponent,
   loader: async () => {
-    const { userData, userError } = await getUser();
+    const prodList = useProductsStore.getState().prodList;
+    const user = useProductsStore.getState().user;
+    const userRole = user ? user.role : '';
+    const isAdmin = userRole === 'admin';
 
-    if (!userData) {
-      return { userError };
-    }
-
-    const userId = userData[0].id;
-    const isAdmin = adminUserIds.includes(userId);
+    // prevents api call if product list exists
+    if (prodList.length !== 0) return { productsError: null, isAdmin };
 
     let productsTable: ProductsTable = 'products_public';
 
@@ -29,23 +23,21 @@ export const Route = createFileRoute('/dashboard/products/')({
 
     const { productsData, productsError } = await getProducts(productsTable);
 
-    return { productsData, productsError, productsTable };
+    if (productsData) {
+      setProdList(productsData);
+    }
+
+    return { productsError, isAdmin };
   },
 });
 
 function RouteComponent() {
-  const navigate = useNavigate();
+  const { productsError, isAdmin } = Route.useLoaderData();
+  const prodList = useProductsStore((s) => s.prodList);
 
-  const { productsData, productsError, userError, productsTable } =
-    Route.useLoaderData();
-
-  if (!productsData) {
-    console.error(productsError || userError);
+  if (productsError) {
+    console.error(productsError);
   }
-
-  const handleNewProd = () => {
-    navigate({ to: '/dashboard/products/newproduct' });
-  };
 
   return (
     <div className='dashboardMain'>
@@ -60,7 +52,7 @@ function RouteComponent() {
             />
           </form>
 
-          <button onClick={handleNewProd}>+ Nuevo producto</button>
+          <Link to='/dashboard/products/newproduct'>+ Nuevo producto</Link>
         </div>
 
         <div id='prodTableContainer'>
@@ -71,7 +63,7 @@ function RouteComponent() {
                 <th>Descripcion</th>
                 <th>Categoria</th>
                 <th>Marca</th>
-                {productsTable == 'products_admin' ? <th>Costo</th> : ''}
+                {isAdmin ? <th>Costo</th> : ''}
                 <th>Precio</th>
                 <th>Creado</th>
                 <th>Modificado</th>
@@ -79,7 +71,7 @@ function RouteComponent() {
             </thead>
 
             <tbody>
-              {productsData?.map((prod) => {
+              {prodList?.map((prod) => {
                 const formattedCreatedAt = new Date(
                   prod.created_at,
                 ).toLocaleDateString('es-Es');

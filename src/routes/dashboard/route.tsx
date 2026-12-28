@@ -1,8 +1,10 @@
 import './dashboard.css';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { getSession } from '@/utils/getSession';
+import { getUser } from '@/utils/getUser';
 import Navbar from '@/components/dashboard/Navbar';
 import Aside from '@/components/dashboard/Aside';
+import { setUser } from '@/store/productsStore';
 
 export const Route = createFileRoute('/dashboard')({
   component: RouteComponent,
@@ -11,6 +13,14 @@ export const Route = createFileRoute('/dashboard')({
 
     if (!session) {
       throw Route.redirect({ to: '/' });
+    }
+
+    const { userData, userError } = await getUser();
+
+    if (userError) console.error(userError);
+
+    if (userData) {
+      setUser(userData);
     }
   },
 });

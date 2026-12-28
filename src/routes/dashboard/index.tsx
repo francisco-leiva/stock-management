@@ -1,30 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
-import { getUser } from '@/utils/getUser';
+import { useProductsStore } from '@/store/productsStore';
 
 export const Route = createFileRoute('/dashboard/')({
   component: RouteComponent,
-  loader: async () => {
-    const { userData, userError } = await getUser();
-
-    return { userData, userError };
-  },
 });
 
 function RouteComponent() {
-  const { userData, userError } = Route.useLoaderData();
-  const [name, setName] = useState('@usuario');
-
-  useEffect(() => {
-    if (userError) {
-      console.error(userError);
-    }
-
-    if (userData) {
-      const userName = userData[0].name;
-      setName(userName);
-    }
-  }, []);
+  const user = useProductsStore((s) => s.user);
+  const userName = user ? user.name : 'usuario';
 
   return (
     <div className='dashboardMain'>
@@ -36,7 +19,7 @@ function RouteComponent() {
           height={150}
         />
 
-        <h2>Bienvenido {name}</h2>
+        <h2>Bienvenido {userName}</h2>
       </div>
     </div>
   );

@@ -4,15 +4,28 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useNavigate } from '@tanstack/react-router';
 import { supabase } from '@/utils/supabase';
 import { getSession } from '@/utils/getSession';
+import { getUser } from '@/utils/getUser';
+import { setUser } from '@/store/productsStore';
 
 export const Route = createFileRoute('/')({
   component: Index,
   loader: async () => {
     const session = await getSession();
 
-    if (session) {
-      throw Route.redirect({ to: '/dashboard' });
+    if (!session) return;
+
+    const { userData, userError } = await getUser();
+
+    if (userError) {
+      console.error(userError);
+      return;
     }
+
+    if (userData) {
+      setUser(userData);
+    }
+
+    throw Route.redirect({ to: '/dashboard' });
   },
 });
 
