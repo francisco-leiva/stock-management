@@ -81,7 +81,7 @@ export default function Aside() {
                 height={28}
               />
 
-              <span>Envíos sucursal</span>
+              <span>Envíos</span>
             </Link>
           </li>
         </ul>

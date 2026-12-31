@@ -7,7 +7,7 @@ const pages = {
   inicio: '/dashboard',
   productos: '/dashboard/products',
   ventas: '/dashboard/sales',
-  'envíos sucursal': '/dashboard/sendtobranch',
+  envíos: '/dashboard/sendtobranch',
 };
 
 export default function Navbar() {
