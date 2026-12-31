@@ -52,7 +52,7 @@ function RouteComponent() {
             />
           </form>
 
-          <Link to='/dashboard/products/newproduct'>+ Nuevo producto</Link>
+          <Link to='/dashboard/products/newproduct'>Agregar producto</Link>
         </div>
 
         <div id='prodTableContainer'>
