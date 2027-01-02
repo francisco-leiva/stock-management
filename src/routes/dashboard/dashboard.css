@@ -77,6 +77,12 @@ a {
   gap: 1rem;
 }
 
+.userError {
+  height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
 @media screen and (width >= 900px) {
   #dashboard {
     grid-template-rows: auto;

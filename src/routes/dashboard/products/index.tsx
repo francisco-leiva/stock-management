@@ -1,5 +1,6 @@
 import './products.css';
 import { createFileRoute, Link } from '@tanstack/react-router';
+import ErrorMsg from '@/components/dashboard/ErrorMsg';
 import { getProducts } from '@/utils/getProducts';
 import type { ProductsTable } from '@/utils/getProducts';
 import { useProductsStore, setProdList } from '@/store/productsStore';
@@ -37,6 +38,13 @@ function RouteComponent() {
 
   if (productsError) {
     console.error(productsError);
+
+    return (
+      <ErrorMsg
+        className='prodError'
+        msg='Ocurrió un error al cargar los productos'
+      />
+    );
   }
 
   return (

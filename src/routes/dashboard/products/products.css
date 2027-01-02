@@ -44,3 +44,8 @@
     }
   }
 }
+
+.prodError {
+  display: grid;
+  place-items: center;
+}
